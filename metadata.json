@@ -1,0 +1,6 @@
+{
+  "name": "StayNear",
+  "description": "Discover and list nearby rental rooms in high-demand locations with live map search, rent filters, and owner photo uploads.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

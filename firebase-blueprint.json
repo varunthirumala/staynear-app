@@ -1,0 +1,316 @@
+{
+  "entities": {
+    "Room": {
+      "title": "Room",
+      "description": "A rental room listing published by a property owner in a high-stay location.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the room owner."
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Public display name of the room owner."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 100,
+          "description": "Listing headline for the rental room."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 1500,
+          "description": "Detailed description of the room, nearby transit, and house rules."
+        },
+        "monthlyRent": {
+          "type": "number",
+          "description": "Monthly rental price in INR (500 to 500000)."
+        },
+        "securityDeposit": {
+          "type": "number",
+          "description": "Refundable security deposit in INR (0 to 2000000)."
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["INR", "USD", "EUR", "GBP"],
+          "description": "ISO currency code for rent (defaults to INR)."
+        },
+        "roomType": {
+          "type": "string",
+          "enum": ["private", "studio", "shared", "ensuite"],
+          "description": "Category of room."
+        },
+        "furnishing": {
+          "type": "string",
+          "enum": ["furnished", "semi-furnished", "unfurnished"],
+          "description": "Furnishing status of the room."
+        },
+        "highStayHub": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "High-demand stay district or hub name."
+        },
+        "locationLabel": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Neighborhood and city display address."
+        },
+        "lat": {
+          "type": "number",
+          "description": "Latitude coordinate (-90 to 90)."
+        },
+        "lng": {
+          "type": "number",
+          "description": "Longitude coordinate (-180 to 180)."
+        },
+        "areaSqFt": {
+          "type": "number",
+          "description": "Approximate floor area in square feet (60 to 5000)."
+        },
+        "amenities": {
+          "type": "array",
+          "description": "Up to 12 room amenity labels."
+        },
+        "utilitiesIncluded": {
+          "type": "boolean",
+          "description": "Whether Wi-Fi, water, and electricity are included."
+        },
+        "availableFrom": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "Availability date in YYYY-MM-DD format."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["available", "reserved", "rented"],
+          "description": "Current occupancy status."
+        },
+        "coverImage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200000,
+          "description": "Primary room image URL or compressed thumbnail data URL."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of room creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "ownerName",
+        "title",
+        "description",
+        "monthlyRent",
+        "securityDeposit",
+        "currency",
+        "roomType",
+        "furnishing",
+        "highStayHub",
+        "locationLabel",
+        "lat",
+        "lng",
+        "areaSqFt",
+        "amenities",
+        "utilitiesIncluded",
+        "availableFrom",
+        "status",
+        "coverImage",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoomPhoto": {
+      "title": "RoomPhoto",
+      "description": "Additional gallery photograph belonging to a room listing.",
+      "type": "object",
+      "properties": {
+        "roomId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200000
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["roomId", "ownerId", "imageUrl", "caption", "sortOrder", "createdAt"]
+    },
+    "RoomInquiry": {
+      "title": "RoomInquiry",
+      "description": "Private viewing or rental inquiry sent from a prospective renter to the room owner.",
+      "type": "object",
+      "properties": {
+        "roomId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roomOwnerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "renterId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "renterName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "renterContact": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "moveInDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 800
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "declined"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "roomId",
+        "roomOwnerId",
+        "renterId",
+        "renterName",
+        "renterContact",
+        "moveInDate",
+        "message",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Non-PII account preferences for a StayNear user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "preferredMode": {
+          "type": "string",
+          "enum": ["renter", "owner"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "preferredMode", "createdAt", "updatedAt"]
+    },
+    "SavedRoom": {
+      "title": "SavedRoom",
+      "description": "Shortlisted room reference saved by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roomId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "savedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "roomId", "savedAt"]
+    }
+  },
+  "firestore": {
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/Room" },
+      "description": "Published rental room listings searchable by location and filters."
+    },
+    "/rooms/{roomId}/photos/{photoId}": {
+      "schema": { "$ref": "#/entities/RoomPhoto" },
+      "description": "Additional gallery photos attached to a room listing."
+    },
+    "/rooms/{roomId}/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/RoomInquiry" },
+      "description": "Private viewing inquiries scoped to the renter and the room owner."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user preference profile."
+    },
+    "/users/{userId}/savedRooms/{roomId}": {
+      "schema": { "$ref": "#/entities/SavedRoom" },
+      "description": "Owner-only saved room shortlist."
+    }
+  }
+}
